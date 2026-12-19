@@ -1,0 +1,38 @@
+VERSION "Chassis SIL v1"
+
+NS_ :
+
+BS_:
+
+BU_: Plant Controller
+
+BO_ 1121 MotionSample: 8 Plant
+ SG_ Vx : 0|16@1- (0.004,0) [-131.072|131.068] "m/s" Controller
+ SG_ Vy : 16|12@1- (0.02,0) [-40.96|40.94] "m/s" Controller
+ SG_ YawRate : 28|12@1- (0.005,0) [-10.24|10.235] "rad/s" Controller
+ SG_ Counter : 40|8@1+ (1,0) [0|255] "" Controller
+ SG_ CaptureMs16 : 48|16@1+ (1,0) [0|65535] "ms" Controller
+
+BO_ 1122 WheelSample: 8 Plant
+ SG_ FrontLeft : 0|10@1+ (0.25,-1) [-1|254.75] "rad/s" Controller
+ SG_ FrontRight : 10|10@1+ (0.25,-1) [-1|254.75] "rad/s" Controller
+ SG_ RearLeft : 20|10@1+ (0.25,-1) [-1|254.75] "rad/s" Controller
+ SG_ RearRight : 30|10@1+ (0.25,-1) [-1|254.75] "rad/s" Controller
+ SG_ Counter : 40|8@1+ (1,0) [0|255] "" Controller
+ SG_ CaptureMs16 : 48|16@1+ (1,0) [0|65535] "ms" Controller
+
+BO_ 1123 DemandSample: 8 Plant
+ SG_ Steering : 0|16@1- (0.0001,0) [-3.2768|3.2767] "rad" Controller
+ SG_ DriverTorque : 16|16@1- (1,0) [-32768|32767] "N*m" Controller
+ SG_ ValidWheelMask : 32|4@1+ (1,0) [0|15] "" Controller
+ SG_ Counter : 40|8@1+ (1,0) [0|255] "" Controller
+ SG_ CaptureMs16 : 48|16@1+ (1,0) [0|65535] "ms" Controller
+
+BO_ 1124 TorqueCommand: 8 Controller
+ SG_ FrontLeft : 0|12@1- (1,0) [-2048|2047] "N*m" Plant
+ SG_ FrontRight : 12|12@1- (1,0) [-2048|2047] "N*m" Plant
+ SG_ RearLeft : 24|12@1- (1,0) [-2048|2047] "N*m" Plant
+ SG_ RearRight : 36|12@1- (1,0) [-2048|2047] "N*m" Plant
+ SG_ Health : 48|2@1+ (1,0) [0|2] "" Plant
+ SG_ RejectFlags : 50|4@1+ (1,0) [0|15] "" Plant
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" Plant

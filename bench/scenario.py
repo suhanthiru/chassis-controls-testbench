@@ -51,7 +51,7 @@ def road_at(points, when, scale):
     return left * scale, right * scale, left * scale, right * scale
 
 
-def simulate(core, calibration, strategy, replay, seed, plant_step_s, save_trace=False):
+def simulate(core, calibration, strategy, replay, seed, plant_step_s, save_trace=False, transport=None):
     rng = Random(seed)
     change_mass = rng.uniform(0.94, 1.06)
     change_friction = rng.uniform(0.93, 1.07)
@@ -104,17 +104,19 @@ def simulate(core, calibration, strategy, replay, seed, plant_step_s, save_trace
         for wheel, rate in enumerate(state.wheel_radps):
             frame.wheel_radps[wheel] = rate + rng.gauss(0.0, 0.055)
 
-        fault = bool(replay.fault and replay.fault[1] <= when < replay.fault[2])
-        if fault:
-            if first_fault_tick is None:
-                first_fault_tick = tick
+        sensor_fault = bool(replay.fault and replay.fault[1] <= when < replay.fault[2])
+        if sensor_fault:
             if replay.fault[0] == "stale":
                 frame.captured_s = max(0.0, frame.captured_s - 0.090)
             else:
                 frame.wheel_valid_mask &= ~(1 << 2)
+        bus_fault = transport.receive(frame, tick, when) if transport is not None else False
+        fault = sensor_fault or bus_fault
         output = controller.step(when)
-        command = tuple(output.torque_nm)
+        command = transport.commands(output, tick) if transport is not None else tuple(output.torque_nm)
         if fault:
+            if first_fault_tick is None:
+                first_fault_tick = tick
             if any(command):
                 faults_with_torque += 1
             elif first_zero_tick is None:
@@ -171,4 +173,6 @@ def simulate(core, calibration, strategy, replay, seed, plant_step_s, save_trace
         "rejoin_after_restored_ms": (1000 * interval * (active_after_fault_tick - first_restored_tick)
                                     if active_after_fault_tick is not None else None),
     }
+    if transport is not None:
+        stats.update(transport.statistics())
     return stats, trace

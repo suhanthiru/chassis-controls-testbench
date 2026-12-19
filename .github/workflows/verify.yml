@@ -16,3 +16,4 @@ jobs:
       - run: make sanitize
       - run: make all
       - run: python -m bench.run --quick --output build/smoke
+      - run: python -m bench.sil_benchmark --quick --output build/sil-smoke

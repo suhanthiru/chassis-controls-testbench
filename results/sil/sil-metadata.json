@@ -1,0 +1,47 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "in_memory_gateway_bytes": 464,
+  "seeds": [
+    1511,
+    1879,
+    2213,
+    2659,
+    3089
+  ],
+  "calibration_from_first_benchmark": "aggressive",
+  "tolerances": {
+    "yaw_rmse_rad_s": 0.02,
+    "peak_slip": 0.06,
+    "request_error_pct": 2.0
+  },
+  "timing": {
+    "direct": {
+      "samples": 100000,
+      "warmup": 10000,
+      "p50_ns": 273,
+      "p95_ns": 315,
+      "p99_ns": 367,
+      "timer_p50_ns": 27,
+      "checksum": 2628.051808
+    },
+    "sil": {
+      "samples": 100000,
+      "warmup": 10000,
+      "p50_ns": 319,
+      "p95_ns": 352,
+      "p99_ns": 420,
+      "failures": 0,
+      "checksum": 27411.0
+    }
+  },
+  "quantization_max_absolute_error": {
+    "vx_mps": 0.0019998672687542296,
+    "vy_mps": 0.009999790626703309,
+    "yaw_radps": 0.002499967981554274,
+    "wheel_radps": 0.12499953488084259,
+    "steer_rad": 5.000000000000837e-05,
+    "demand_nm": 0.5,
+    "torque_nm": 0.9999999999997726
+  }
+}
