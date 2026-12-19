@@ -1,0 +1,59 @@
+{
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.16",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "machine": "x86_64",
+  "calibration_version": "v1",
+  "scenario_version": "v1",
+  "plant_step_s": 0.001,
+  "controller_rate_hz": 100.0,
+  "holdout_seeds": [
+    211,
+    397,
+    613,
+    809,
+    997
+  ],
+  "tuning_seeds": [
+    31,
+    79,
+    113
+  ],
+  "selected_candidate": "aggressive",
+  "fallback": false,
+  "timing": {
+    "samples": 100000,
+    "warmup": 10000,
+    "p50_ns": 208,
+    "p95_ns": 229,
+    "p99_ns": 288,
+    "timer_p50_ns": 21,
+    "checksum": 2628.051808
+  },
+  "step_size_checks": [
+    {
+      "scenario": "lowgrip_launch",
+      "seed": 211,
+      "coarse_yaw": 0.0009115555969394422,
+      "fine_yaw": 0.0007737876685506712,
+      "coarse_slip": 0.574744384415727,
+      "fine_slip": 0.5507656007902181
+    },
+    {
+      "scenario": "splitmu_accel",
+      "seed": 211,
+      "coarse_yaw": 0.05233797827854036,
+      "fine_yaw": 0.05233804263441307,
+      "coarse_slip": 0.26459649975704114,
+      "fine_slip": 0.26365117450260356
+    },
+    {
+      "scenario": "friction_step_turn",
+      "seed": 211,
+      "coarse_yaw": 0.3545789915677882,
+      "fine_yaw": 0.3546072238261473,
+      "coarse_slip": 0.1276536903556793,
+      "fine_slip": 0.1276594199840757
+    }
+  ]
+}
